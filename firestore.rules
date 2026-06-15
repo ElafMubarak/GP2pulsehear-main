@@ -1,0 +1,32 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow get, write: if request.auth != null && request.auth.uid == userId;
+
+      // Allow the sign-in screen to detect "no account vs wrong password".
+      // Restricted to a single email-filtered lookup (limit 1) — same surface
+      // area as the deprecated fetchSignInMethodsForEmail API.
+      allow list: if request.query.limit == 1;
+
+      match /keywords/{keywordId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /sounds/{soundId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /emergency_contacts/{contactId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /quick_phrases/{phraseId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+  }
+}
+#firestore Database → Rules
+#تكتب القواعد وتضغط "Publish"

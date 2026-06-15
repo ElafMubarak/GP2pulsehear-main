@@ -1,0 +1,24 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "pulsehear-c1c8a",
+          "appId": "1:687366198203:android:c240eec6ebfe8390d9aa9e",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "pulsehear-c1c8a",
+          "configurations": {
+            "android": "1:687366198203:android:c240eec6ebfe8390d9aa9e"
+          }
+        }
+      }
+    }
+  }
+}
